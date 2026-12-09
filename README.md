@@ -124,7 +124,7 @@ java Main
 
 **Pedro Pereira**
 
-Full-Stack Developer | Java Enthusiast
+Full-Stack Developer
 
 GitHub: [@PedroPereira10](https://github.com/PedroPereira10)
 
