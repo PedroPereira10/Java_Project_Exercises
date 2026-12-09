@@ -4,6 +4,17 @@ Welcome to the VS Code Java world. Here is a guideline to help you get started t
 
 This repository is for everyone that wants to learn and practice more of OOP Java, some exercises are there alreasy solved. Go take a look!
 
+What u gonna find ?
+- ArrayList
+- Encapsulation
+- For-each
+- For
+- Remove of objects
+- Constructors
+- Getters
+- OOP
+- HashMap - Coming
+
 ## Folder Structure
 
 The workspace contains two folders by default, where:
