@@ -2,6 +2,8 @@
 
 Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
 
+This repository is for everyone that wants to learn and practice more of OOP Java, some exercises are there alreasy solved. Go take a look!
+
 ## Folder Structure
 
 The workspace contains two folders by default, where:
