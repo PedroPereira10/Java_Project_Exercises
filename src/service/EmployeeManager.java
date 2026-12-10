@@ -1,16 +1,21 @@
+package service;
 import java.util.ArrayList;
+
+import model.Employee;
 
 
 public class EmployeeManager {
 
     private ArrayList<Employee> employees = new ArrayList<>();
 
-    public void addEmployee(String name, int age, double salary, String position){
+    public boolean addEmployee(String name, int age, double salary, String position){
         if( name == null || name.isBlank() || age <= 0 || salary < 0) {
-            return;
+            return false;
         }
         Employee employee = new Employee(name, age, salary, position);
         employees.add(employee);
+
+        return true;
     }
 
     public boolean removeEmployee(String name){
