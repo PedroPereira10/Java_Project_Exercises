@@ -27,7 +27,9 @@ public class Main {
 
             System.out.println("=======================");
             System.out.println(" EMPLOYEE MANAGEMENT ");
-            System.out.println("=======================");
+            System.out.println("=======================" + "\n");
+
+            System.out.print("Total Employees: " + manager.getEmployeeCount() + "\n");
 
             System.out.println("\n1. Add an Employee");
             System.out.println("2. Remove an Employee");
@@ -84,75 +86,93 @@ public class Main {
                         name, age, salary, position
                     );
 
-                    System.out.println(
-                        added
-                            ? "\nEmployee added successfully!"
-                            : "\nInvalid employee information!"
+                    if (added) {
+                        System.out.println(
+                        "\nEmployee added successfully! ID: "
+                        + manager.getLastEmployeeId()
                     );
+                    } else {
+                        System.out.println("\nInvalid employee information!");
+                    }
 
                     pause(scanner);
                     break;
 
+                
                 case 2:
                     clearTerminal();
 
                     System.out.println("=== REMOVE EMPLOYEE ===\n");
 
-                    System.out.print("Employee name: ");
-                    String nameR = scanner.nextLine();
+                    System.out.print("Employee ID: ");
 
-                    boolean removed = manager.removeEmployee(nameR);
+                    try {
+                        int id = Integer.parseInt(scanner.nextLine());
 
-                    System.out.println(
-                        removed
-                            ? "\nEmployee removed successfully!"
-                            : "\nEmployee not found!"
-                    );
+                        boolean removed = manager.removeEmployee(id);
+
+                        System.out.println(
+                            removed
+                                ? "\nEmployee removed successfully!"
+                                : "\nEmployee not found!"
+                        );
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid ID!");
+                    }
 
                     pause(scanner);
                     break;
+
 
                 case 3:
                     clearTerminal();
 
                     System.out.println("=== FIND EMPLOYEE ===\n");
 
-                    System.out.print("Employee name: ");
-                    String nameF = scanner.nextLine();
+                    System.out.print("Employee ID: ");
 
-                    Employee found = manager.findEmployee(nameF);
+                    try {
+                        int id = Integer.parseInt(scanner.nextLine());
 
-                    if (found != null) {
-                        System.out.println("\nEmployee found:");
-                        System.out.println(found);
-                    } else {
-                        System.out.println("\nEmployee not found!");
+                        Employee found = manager.findEmployee(id);
+
+                        if (found != null) {
+                            System.out.println("\nEmployee found:");
+                            System.out.println(found);
+                        } else {
+                            System.out.println("\nEmployee not found!");
+                        }
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid ID!");
                     }
 
                     pause(scanner);
                     break;
 
-                case 4:
-                    clearTerminal();
 
-                    System.out.println("=== ALL EMPLOYEES ===\n");
+                    case 4:
+                        clearTerminal();
 
-                    manager.displayEmployees();
+                        System.out.println("=== ALL EMPLOYEES ===\n");
 
-                    pause(scanner);
-                    break;
+                        manager.displayEmployees();
 
-                case 0:
-                    clearTerminal();
-                    System.out.println("Goodbye!");
-                    scanner.close();
-                    return;
+                        pause(scanner);
+                        break;
 
-                default:
-                    clearTerminal();
-                    System.out.println("Invalid option!");
-                    pause(scanner);
-                    break;
+                    case 0:
+                        clearTerminal();
+                        System.out.println("Goodbye!");
+                        scanner.close();
+                        return;
+
+                    default:
+                        clearTerminal();
+                        System.out.println("Invalid option!");
+                        pause(scanner);
+                        break;
             }
         }
     }

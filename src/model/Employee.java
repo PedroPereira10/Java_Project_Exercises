@@ -1,6 +1,8 @@
 package model;
 public class Employee {
 
+
+    private int employeeId;
     private String employeeName;
     private int employeeAge;
     private double employeeSalary;
@@ -8,7 +10,8 @@ public class Employee {
 
 
     // Constructor
-    public Employee(String name, int age, double salary, String position) {
+    public Employee(int id, String name, int age, double salary, String position) {
+        this.employeeId = id;
         this.employeeName = name;
         this.employeeAge = age;
         this.employeeSalary = salary;
@@ -16,6 +19,10 @@ public class Employee {
     }
 
     //Getters
+
+    public int getEmployeeId(){
+        return employeeId;
+    }
     public String getEmployeeName (){
         return employeeName;
     }

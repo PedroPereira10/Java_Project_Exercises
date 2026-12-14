@@ -1,32 +1,29 @@
 package service;
-import java.util.ArrayList;
+import java.util.HashMap;
 
 import model.Employee;
 
 
 public class EmployeeManager {
 
-    private ArrayList<Employee> employees = new ArrayList<>();
+    private HashMap<Integer, Employee> employees = new HashMap<>();
+    private int nextId = 1;
+
 
     public boolean addEmployee(String name, int age, double salary, String position){
         if( name == null || name.isBlank() || age <= 0 || salary < 0) {
             return false;
         }
-        Employee employee = new Employee(name, age, salary, position);
-        employees.add(employee);
-
+        Employee employee = new Employee(nextId, name, age, salary, position);
+        employees.put(nextId, employee);
+        nextId ++;
         return true;
     }
 
-    public boolean removeEmployee(String name){
-        for (int i = 0; i < employees.size(); i++){
-            if( employees.get(i).getEmployeeName().equalsIgnoreCase(name)){
-                employees.remove(i);
-                return true;
-            }
-        }
-        return false;
-    }
+    public boolean removeEmployee(int id){
+    Employee removed = employees.remove(id);
+    return removed != null;
+   }
 
     public void displayEmployees(){
         if (employees.isEmpty()){
@@ -34,18 +31,21 @@ public class EmployeeManager {
             return;
         }
 
-        for(Employee e: employees){
+        for(Employee e: employees.values()){
             System.out.println(e + "\n");
         }
     }
 
-    public Employee findEmployee(String name){
-        for (Employee e : employees){
-            if (e.getEmployeeName().equalsIgnoreCase(name)){
-                return e;
-            }
-        }
-        return null;
+    public Employee findEmployee(int id) {
+        return employees.get(id);
     }
-    
+
+    public int getLastEmployeeId() {
+        
+        return nextId - 1;
+    }
+
+    public int getEmployeeCount() {
+    return employees.size();
+}
 }
