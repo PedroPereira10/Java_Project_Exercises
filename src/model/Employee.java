@@ -8,6 +8,10 @@ public class Employee {
     private double employeeSalary;
     private String employeePosition;
 
+    public Employee(){
+
+    }
+
 
     // Constructor
     public Employee(int id, String name, int age, double salary, String position) {
@@ -39,9 +43,34 @@ public class Employee {
         return employeePosition;
     }
 
+    // Setters
+
+    public void setEmployeeId(int employeeId){
+        this.employeeId = employeeId;
+    }
+
+    public void setEmployeeName(String employeeName){
+        this.employeeName = employeeName;
+    }
+
+    public void setEmployeeAge(int employeeAge){
+        this.employeeAge = employeeAge;
+    }
+
+    public void setEmployeeSalary(double employeeSalary){
+        this.employeeSalary = employeeSalary;
+    }
+
+    public void setEmployeePosition(String employeePosition){
+        this.employeePosition = employeePosition;
+    }
+
     @Override
     public String toString(){
-        return employeeName + " | " + employeeAge + " years old | " + employeeSalary + " $ | " + employeePosition;
+        return employeeName + " | " 
+        + employeeAge + " years old | " 
+        + employeeSalary + " $ | " 
+        + employeePosition;
     }
 
     

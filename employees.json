@@ -1,0 +1,16 @@
+[
+  {
+    "employeeId": 2,
+    "employeeName": "Jenny",
+    "employeeAge": 25,
+    "employeeSalary": 200000.0,
+    "employeePosition": "VP of Marketing and Communications"
+  },
+  {
+    "employeeId": 3,
+    "employeeName": "Pedro Pereira",
+    "employeeAge": 26,
+    "employeeSalary": 200000.0,
+    "employeePosition": "CEO and CTO"
+  }
+]

@@ -25,6 +25,9 @@ public class Main {
 
         while (true) {
 
+            System.out.println("Welcome to the FEE" + "\n");
+
+
             System.out.println("=======================");
             System.out.println(" EMPLOYEE MANAGEMENT ");
             System.out.println("=======================" + "\n");
